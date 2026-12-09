@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   طراحی مدرن Material Design 3 (M3) — فارسی (RTL) و کاملاً موبایل‌محور
+   چیدمان سبک، خوانا، بدون شلوغی و مناسب همه سنین روی گوشی و دسکتاپ
+   ========================================================================== */
+
+:root {
+  /* پالت استاندارد Material Design 3 (تم آرام سبزآبی) */
+  --md-primary: #00677d;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #b8eaff;
+  --md-on-primary-container: #001f28;
+
+  --md-secondary: #4c626b;
+  --md-secondary-container: #cfe6f1;
+  --md-on-secondary-container: #071e26;
+
+  --md-success: #1b6d3d;
+  --md-on-success: #ffffff;
+  --md-success-container: #c4f3d2;
+  --md-on-success-container: #00210e;
+
+  --md-warning: #b35000;
+  --md-on-warning: #ffffff;
+  --md-warning-container: #ffdbc8;
+  --md-on-warning-container: #331200;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-surface: #f7f9fb;
+  --md-surface-lowest: #ffffff;
+  --md-surface-low: #f0f4f8;
+  --md-surface-container: #e8eef3;
+  --md-surface-high: #dfe7ee;
+
+  --md-on-surface: #171c1f;
+  --md-on-surface-variant: #444d54;
+  --md-outline: #737d85;
+  --md-outline-variant: #c8d1d8;
+
+  /* انحنا و سایه‌های Material Design 3 */
+  --md-shape-sm: 10px;
+  --md-shape-md: 16px;
+  --md-shape-lg: 24px;
+  --md-shape-pill: 9999px;
+
+  --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.05);
+  --md-elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --md-elev-3: 0 6px 18px 2px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+}
+
+html.large-text {
+  font-size: 19px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--md-on-surface);
+  background-color: var(--md-surface);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   نوار حالت آزمایشی (DEMO_MODE) و Snackbar (اعلان متریال)
+   ========================================================================== */
+
+.demo-banner {
+  background-color: var(--md-warning-container);
+  color: var(--md-on-warning-container);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #2b3236;
+  color: #f0f4f8;
+  padding: 12px 20px;
+  border-radius: var(--md-shape-sm);
+  font-weight: 600;
+  font-size: 0.94rem;
+  box-shadow: var(--md-elev-3);
+  z-index: 120;
+  max-width: calc(100vw - 28px);
+  width: max-content;
+  text-align: center;
+}
+
+.toast.is-success {
+  background-color: var(--md-success);
+  color: var(--md-on-success);
+}
+
+.toast.is-error {
+  background-color: var(--md-error);
+  color: var(--md-on-error);
+}
+
+/* ==========================================================================
+   دکمه‌ها و فیلدهای استاندارد Material Design 3
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: var(--md-shape-pill);
+  border: 1px solid transparent;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.08s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-lg {
+  min-height: 52px;
+  font-size: 1.02rem;
+  padding: 12px 22px;
+}
+
+.btn-compact {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+}
+
+.btn-primary {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-elev-1);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #00576a;
+  box-shadow: var(--md-elev-2);
+}
+
+.btn-tonal {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.btn-tonal:hover:not(:disabled) {
+  background-color: #bfdce9;
+}
+
+.btn-success {
+  background-color: var(--md-success);
+  color: var(--md-on-success);
+  box-shadow: var(--md-elev-1);
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #145830;
+}
+
+.btn-danger {
+  background-color: var(--md-error);
+  color: var(--md-on-error);
+  box-shadow: var(--md-elev-1);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #981414;
+}
+
+.btn-warning {
+  background-color: var(--md-warning);
+  color: var(--md-on-warning);
+  box-shadow: var(--md-elev-1);
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #934100;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--md-primary);
+  border-color: var(--md-outline);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: rgba(0, 103, 125, 0.08);
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  color: var(--md-error);
+  border-color: rgba(186, 26, 26, 0.45);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--md-error-container);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--md-outline);
+  border-radius: 12px;
+  background-color: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  font-size: 1rem;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 2px rgba(0, 103, 125, 0.22);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  background-color: var(--md-surface-low);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--md-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkbox-row span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.form-error {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--md-error-container);
+  color: var(--md-on-error-container);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   صفحه ۱: ورود و ساخت جلسه (M3 Card + Segmented Switcher)
+   ========================================================================== */
+
+.entry-view {
+  min-height: var(--app-height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.entry-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--md-surface-lowest);
+  border-radius: var(--md-shape-lg);
+  box-shadow: var(--md-elev-2);
+  padding: 24px 20px;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+}
+
+.brand-header p {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+  font-size: 0.94rem;
+}
+
+/* دکمه دوگانه متریال (Segmented Button) برای انتخاب مهمان یا میزبان */
+.md-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--md-surface-container);
+  padding: 4px;
+  border-radius: var(--md-shape-pill);
+  margin-bottom: 20px;
+  gap: 4px;
+}
+
+.md-seg-btn {
+  min-height: 46px;
+  border: none;
+  border-radius: var(--md-shape-pill);
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+.md-seg-btn.active {
+  background-color: var(--md-surface-lowest);
+  color: var(--md-primary);
+  box-shadow: var(--md-elev-1);
+}
+
+.room-badge-box {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-md);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.room-badge-label {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.room-badge-code {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.room-badge-title {
+  margin-top: 4px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.rejoin-box {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-md);
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.rejoin-box h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.rejoin-box p {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.rejoin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* حالت تمام‌صفحه بدون حاشیه برای Flutter WebView (?embedded=1) */
+html.is-embedded,
+html.is-embedded body {
+  background-color: var(--md-surface-lowest);
+}
+
+html.is-embedded .entry-view {
+  padding: 12px 14px;
+  justify-content: flex-start;
+  background-color: var(--md-surface-lowest);
+}
+
+html.is-embedded .entry-card {
+  max-width: 100%;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 8px 2px 20px;
+}
+
+/* ==========================================================================
+   صفحه ۲: محیط اتاق جلسه (M3 Clean App Shell — بدون شلوغی روی موبایل)
+   ========================================================================== */
+
+.room-view {
+  height: var(--app-height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--md-surface);
+}
+
+/* M3 Top App Bar (تک‌ردیفه، جمع‌وجور و منظم) */
+.room-header {
+  flex-shrink: 0;
+  height: 60px;
+  background-color: var(--md-surface-lowest);
+  border-bottom: 1px solid var(--md-outline-variant);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 15;
+}
+
+.room-header-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.room-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.room-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--md-success);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: pulse-dot 1.6s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.room-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-pill-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--md-shape-pill);
+  border: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background-color: var(--md-surface-container);
+  color: var(--md-on-surface);
+  transition: background-color 0.15s;
+}
+
+.header-pill-btn:hover {
+  background-color: var(--md-surface-high);
+}
+
+.header-pill-btn.is-primary {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.header-pill-btn.is-danger {
+  background-color: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+
+/* روی موبایل دکمه‌های ثانویه در شیت تنظیمات هستند تا نوار بالا شلوغ نشود */
+.desktop-only {
+  display: none;
+}
+
+/* بنر ویژه نوبت صحبت مهمان */
+.turn-banner {
+  flex-shrink: 0;
+  margin: 8px 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--md-shape-md);
+  background-color: var(--md-success-container);
+  color: var(--md-on-success-container);
+  border: 1.5px solid var(--md-success);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.turn-banner.is-error {
+  background-color: var(--md-error-container);
+  color: var(--md-on-error-container);
+  border-color: var(--md-error);
+}
+
+.turn-banner-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.turn-banner-sub {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* نوار وضعیت صدا (یک کارت فشرده، زیبا و یکپارچه) */
+.audio-status-wrapper {
+  flex-shrink: 0;
+  padding: 8px 12px 4px;
+}
+
+.audio-status-card {
+  background-color: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--md-elev-1);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.audio-status-card.is-speaking {
+  background-color: var(--md-success-container);
+  border-color: var(--md-success);
+}
+
+.audio-status-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.audio-indicator {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audio-status-card.is-speaking .audio-indicator {
+  background-color: var(--md-success);
+  color: var(--md-on-success);
+}
+
+.audio-speaker-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.audio-status-speaker {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.level-meter-track {
+  width: 72px;
+  height: 6px;
+  background-color: var(--md-surface-high);
+  border-radius: var(--md-shape-pill);
+  overflow: hidden;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.level-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1b6d3d, #22c55e, #f59e0b);
+  border-radius: var(--md-shape-pill);
+  transition: width 0.08s linear;
+}
+
+.conn-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-pill);
+  border: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-low);
+  color: var(--md-on-surface-variant);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--md-outline);
+  flex-shrink: 0;
+}
+
+.conn-chip-btn.is-connected {
+  background-color: var(--md-success-container);
+  border-color: rgba(27, 109, 61, 0.35);
+  color: var(--md-on-success-container);
+}
+
+.conn-chip-btn.is-connected .conn-dot {
+  background-color: var(--md-success);
+}
+
+.conn-chip-btn.is-reconnecting {
+  background-color: var(--md-warning-container);
+  border-color: rgba(179, 80, 0, 0.35);
+  color: var(--md-on-warning-container);
+}
+
+.conn-chip-btn.is-reconnecting .conn-dot {
+  background-color: var(--md-warning);
+  animation: pulse-dot 1.1s infinite;
+}
+
+.conn-chip-btn.is-disconnected {
+  background-color: var(--md-error-container);
+  border-color: rgba(186, 26, 26, 0.4);
+  color: var(--md-on-error-container);
+}
+
+.conn-chip-btn.is-disconnected .conn-dot {
+  background-color: var(--md-error);
+}
+
+/* تب‌های موبایل M3 Segmented Pill */
+.mobile-tabs {
+  flex-shrink: 0;
+  padding: 6px 12px;
+}
+
+.mobile-tabs-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--md-surface-container);
+  padding: 4px;
+  border-radius: var(--md-shape-pill);
+  gap: 4px;
+}
+
+.tab-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--md-shape-pill);
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.tab-btn.active {
+  background-color: var(--md-surface-lowest);
+  color: var(--md-primary);
+  box-shadow: var(--md-elev-1);
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--md-shape-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background-color: var(--md-warning);
+  color: var(--md-on-warning);
+}
+
+.tab-badge.is-zero {
+  background-color: var(--md-surface-high);
+  color: var(--md-on-surface-variant);
+}
+
+/* بخش میانی — بیشترین فضای ممکن برای پیام‌ها و صف صحبت */
+.room-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 12px 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel {
+  background-color: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-md);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+/* روی موبایل هدر تکراری پنل مخفی است تا فضای چت و لیست حداکثر باشد */
+.panel-header {
+  display: none;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--md-outline-variant);
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--md-surface-low);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--md-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* پیام سنجاق‌شده */
+.pinned-message-bar {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background-color: #fef9c3;
+  border-bottom: 1px solid #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pinned-message-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pinned-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #854d0e;
+}
+
+.pinned-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* پیام‌ها */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--md-on-surface-variant);
+  font-size: 0.94rem;
+}
+
+.msg-item {
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background-color: var(--md-surface-low);
+  max-width: 88%;
+  align-self: flex-start;
+}
+
+.msg-item.is-host {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.msg-item.is-self {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  font-size: 0.8rem;
+}
+
+.msg-sender {
+  font-weight: 800;
+}
+
+.role-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--md-shape-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.role-tag.guest {
+  background-color: var(--md-surface-high);
+  color: var(--md-on-surface-variant);
+}
+
+.msg-time {
+  opacity: 0.75;
+  margin-right: auto;
+}
+
+.msg-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.96rem;
+}
+
+.msg-footer-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-pin {
+  min-height: 30px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--md-shape-pill);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--md-primary);
+  cursor: pointer;
+}
+
+.btn-pin.is-pinned {
+  background-color: #fef08a;
+  color: #854d0e;
+}
+
+.chat-footer {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border-top: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-lowest);
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-form .form-input {
+  min-height: 46px;
+  border-radius: var(--md-shape-pill);
+  padding: 10px 16px;
+}
+
+.chat-form .btn {
+  min-height: 46px;
+  padding: 8px 18px;
+}
+
+.chat-locked-notice {
+  padding: 8px 12px;
+  border-radius: var(--md-shape-sm);
+  background-color: var(--md-surface-low);
+  color: var(--md-on-surface-variant);
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* صف صحبت و حاضرین */
+.section-block {
+  margin-bottom: 18px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--md-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.active-speaker-box {
+  background-color: var(--md-success-container);
+  color: var(--md-on-success-container);
+  border-radius: var(--md-shape-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.queue-list,
+.participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-card,
+.participant-row {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background-color: var(--md-surface-low);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-card {
+  background-color: var(--md-warning-container);
+  color: var(--md-on-warning-container);
+}
+
+.person-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.queue-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--md-warning);
+  color: var(--md-on-warning);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.person-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.person-sub {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* نوار کنترل پایین M3 (فشرده، واضح و با رعایت safe-area) */
+.room-footer {
+  flex-shrink: 0;
+  background-color: var(--md-surface-lowest);
+  border-top: 1px solid var(--md-outline-variant);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  z-index: 15;
+}
+
+.footer-control-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* هنگام باز شدن کیبورد موبایل، عناصر بالا و پایین جمع می‌شوند تا کادر چت کاملاً آزاد باشد */
+.room-view.keyboard-open .audio-status-wrapper,
+.room-view.keyboard-open .room-footer,
+.room-view.keyboard-open .mobile-tabs {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Material Bottom Sheet (منوی تنظیمات و ابزارهای جلسه روی موبایل)
+   ========================================================================== */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 80;
+}
+
+.md-bottom-sheet {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--md-surface-lowest);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: var(--md-elev-3);
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: var(--md-shape-pill);
+  background-color: var(--md-outline-variant);
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+}
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheet-item-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-low);
+  color: var(--md-on-surface);
+  font-weight: 700;
+  font-size: 0.96rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: right;
+}
+
+.sheet-item-btn:hover {
+  background-color: var(--md-surface-container);
+}
+
+.sheet-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-item-btn.is-primary {
+  background-color: var(--md-primary-container);
+  border-color: transparent;
+  color: var(--md-on-primary-container);
+}
+
+.sheet-item-btn.is-danger {
+  background-color: var(--md-error-container);
+  border-color: transparent;
+  color: var(--md-on-error-container);
+}
+
+/* ==========================================================================
+   مودال‌های متریال (تایید خروج/پایان و صفحه پایان جلسه)
+   ========================================================================== */
+
+.ended-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.ended-card {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--md-surface-lowest);
+  border-radius: 24px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--md-elev-3);
+}
+
+.ended-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.ended-card p {
+  margin: 0 0 20px;
+  color: var(--md-on-surface-variant);
+  font-size: 0.96rem;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   چیدمان دسکتاپ (>= 900px)
+   ========================================================================== */
+
+@media (min-width: 900px) {
+  .desktop-only {
+    display: inline-flex;
+  }
+
+  .room-header {
+    padding: 0 24px;
+    height: 64px;
+  }
+
+  .audio-status-wrapper {
+    padding: 10px 24px 6px;
+  }
+
+  .turn-banner {
+    margin: 10px 24px 0;
+  }
+
+  .mobile-tabs {
+    display: none;
+  }
+
+  .panel-header {
+    display: flex;
+  }
+
+  .room-main {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    padding: 4px 24px 12px;
+  }
+
+  .panel.mobile-hidden {
+    display: flex !important;
+  }
+
+  .sheet-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .md-bottom-sheet {
+    border-radius: 24px;
+    padding: 20px 22px;
+  }
+
+  .sheet-handle {
+    display: none;
+  }
+
+  .confirm-actions {
+    flex-direction: row;
+  }
+
+  .confirm-actions .btn {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .panel.mobile-hidden {
+    display: none;
+  }
+}

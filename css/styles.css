@@ -1,0 +1,1354 @@
+/* ==========================================================================
+   استایل اصلی وب‌اپلیکیشن اتاق جلسه صوتی فارسی (RTL)
+   موبایل‌محور، کنتراست بالا، خوانا و مناسب همه سنین
+   ========================================================================== */
+
+:root {
+  --bg-page: #f4f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f6;
+
+  --text-primary: #10202e;
+  --text-secondary: #435769;
+  --text-muted: #5a6f82;
+
+  --border-color: #d3dee8;
+  --border-strong: #b8c9d8;
+
+  /* رنگ اصلی: سبزآبی سرمه‌ای آرام با کنتراست بالا */
+  --primary: #0f4c5c;
+  --primary-hover: #0b3a47;
+  --primary-soft: #e6f2f5;
+
+  /* رنگ‌های وضعیت شفاف */
+  --success: #15803d;
+  --success-hover: #116630;
+  --success-soft: #dcfce7;
+  --success-border: #86efac;
+
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-soft: #fee2e2;
+  --danger-border: #fca5a5;
+
+  --warning: #c2410c;
+  --warning-hover: #9a3412;
+  --warning-soft: #ffedd5;
+  --warning-border: #fdba74;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(16, 32, 46, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 32, 46, 0.09);
+
+  --font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   نوار اطلاع‌رسانی حالت آزمایشی (DEMO_MODE)
+   ========================================================================== */
+
+.demo-banner {
+  background-color: var(--warning-soft);
+  color: #7c2d12;
+  border-bottom: 1px solid var(--warning-border);
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   صفحه شروع و ورود (Entry View)
+   ========================================================================== */
+
+.entry-view {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+.entry-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px 22px;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.brand-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.room-badge-box {
+  background-color: var(--primary-soft);
+  border: 1px solid #b6dce6;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.room-badge-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.room-badge-code {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 2px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.room-badge-title {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   فرم‌ها و دکمه‌ها (حداقل ارتفاع ۴۸ پیکسل برای لمس راحت)
+   ========================================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.16);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-row span {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, transform 0.1s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-lg {
+  min-height: 54px;
+  font-size: 1.05rem;
+  padding: 12px 20px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--success-hover);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--danger-hover);
+}
+
+.btn-warning {
+  background-color: var(--warning);
+  color: #ffffff;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: var(--warning-hover);
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.btn-danger-outline {
+  background-color: #ffffff;
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+}
+
+.form-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.entry-divider {
+  margin: 22px 0 14px;
+  text-align: center;
+  position: relative;
+}
+
+.entry-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.entry-divider span {
+  position: relative;
+  background-color: var(--bg-surface);
+  padding: 0 12px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.quick-join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-join-row .form-input {
+  direction: ltr;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   محیط اتاق جلسه (Room View - 100dvh بدون اسکرول افقی)
+   ========================================================================== */
+
+.room-view {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-page);
+}
+
+/* نوار بالا (ثابت) */
+.room-header {
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.room-header-info {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.room-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--success-soft);
+  color: var(--success);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--success);
+  animation: pulse-dot 1.6s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.room-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.room-header-actions .btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.94rem;
+}
+
+/* کارت وضعیت صدا (بالای محتوا) */
+.audio-status-wrapper {
+  flex-shrink: 0;
+  padding: 10px 14px 6px;
+}
+
+.audio-status-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.audio-status-card.is-speaking {
+  background-color: var(--success-soft);
+  border-color: var(--success-border);
+}
+
+.audio-status-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.audio-indicator {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audio-status-card.is-speaking .audio-indicator {
+  background-color: var(--success);
+  color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(21, 128, 61, 0.18);
+}
+
+.audio-status-label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.audio-status-speaker {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.sound-waves {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.audio-status-card.is-speaking .sound-waves {
+  display: flex;
+}
+
+.sound-waves span {
+  display: block;
+  width: 4px;
+  height: 10px;
+  border-radius: 4px;
+  background-color: var(--success);
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+
+.sound-waves span:nth-child(2) { animation-delay: 0.15s; height: 20px; }
+.sound-waves span:nth-child(3) { animation-delay: 0.3s; height: 14px; }
+.sound-waves span:nth-child(4) { animation-delay: 0.45s; height: 22px; }
+
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1.15); }
+}
+
+/* تب‌های موبایل */
+.mobile-tabs {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 14px 8px;
+}
+
+.tab-btn {
+  min-height: 48px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.tab-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background-color: var(--warning);
+  color: #ffffff;
+}
+
+.tab-badge.is-zero {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.tab-btn.active .tab-badge.is-zero {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* بخش میانی (قابل اسکرول مستقل) */
+.room-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.panel-header {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: #fafcfd;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* پنل پیام‌ها */
+.chat-permission-bar {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background-color: var(--primary-soft);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chat-permission-bar .checkbox-row {
+  background: transparent;
+  padding: 2px 0;
+  min-height: 40px;
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.msg-item {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  max-width: 92%;
+  align-self: flex-start;
+}
+
+.msg-item.is-host {
+  background-color: var(--primary-soft);
+  border-color: #b6dce6;
+}
+
+.msg-item.is-self {
+  align-self: flex-end;
+  background-color: #eef6ff;
+  border-color: #bfdbfe;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.msg-sender {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.role-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.role-tag.guest {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.msg-time {
+  color: var(--text-muted);
+  margin-right: auto;
+}
+
+.msg-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 1rem;
+}
+
+.chat-footer {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-color);
+  background-color: #fafcfd;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-form .form-input {
+  min-height: 48px;
+}
+
+.chat-locked-notice {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* پنل صف صحبت و حاضرین */
+.section-block {
+  margin-bottom: 20px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.active-speaker-box {
+  background-color: var(--success-soft);
+  border: 2px solid var(--success-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.queue-list,
+.participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-card,
+.participant-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.queue-card {
+  background-color: var(--warning-soft);
+  border-color: var(--warning-border);
+}
+
+.person-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.queue-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--warning);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.person-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.person-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* نوار کنترل پایین (ثابت با safe-area-inset-bottom) */
+.room-footer {
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-top: 2px solid var(--border-color);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(16, 32, 46, 0.06);
+  z-index: 10;
+}
+
+.footer-control-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-hint {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* مودال پایان جلسه / اعلان */
+.ended-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(16, 32, 46, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.ended-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.ended-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.ended-card p {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+}
+
+/* اعلان شناور (Toast) */
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--text-primary);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast.is-success {
+  background-color: var(--success);
+}
+
+.toast.is-error {
+  background-color: var(--danger);
+}
+
+/* ==========================================================================
+   چیدمان دسکتاپ (دو ستونه: پیام‌ها + صف صحبت و حاضرین)
+   ========================================================================== */
+
+@media (min-width: 900px) {
+  .room-header {
+    padding: 12px 24px;
+  }
+
+  .audio-status-wrapper {
+    padding: 12px 24px 8px;
+  }
+
+  .mobile-tabs {
+    display: none;
+  }
+
+  .room-main {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    padding: 4px 24px 14px;
+  }
+
+  /* در دسکتاپ هر دو پنل همزمان نمایش داده می‌شوند */
+  .panel.mobile-hidden {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .panel.mobile-hidden {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .room-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .room-header-actions .btn {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+}
+
+/* ==========================================================================
+   بخش مرحله دوم: بنر نوبت صحبت، نوار سطح صدا و وضعیت اتصال صوتی
+   ========================================================================== */
+
+.turn-banner {
+  flex-shrink: 0;
+  margin: 8px 14px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--success-soft);
+  border: 2px solid var(--success);
+  color: #0f5132;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.turn-banner.is-error {
+  background-color: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.turn-banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.turn-banner-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.turn-banner-sub {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.audio-status-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* نوار سطح صدا (Audio Level Meter) */
+.level-meter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-meter-track {
+  width: 96px;
+  height: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+  direction: ltr;
+}
+
+.level-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #16a34a, #22c55e, #f59e0b);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+/* نوار وضعیت اتصال صوتی و دکمه اتصال مجدد */
+.audio-conn-bar {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 0.92rem;
+}
+
+.conn-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.conn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.conn-status-pill.is-connected {
+  color: var(--success);
+}
+
+.conn-status-pill.is-connected .conn-dot {
+  background-color: var(--success);
+}
+
+.conn-status-pill.is-reconnecting {
+  color: var(--warning);
+}
+
+.conn-status-pill.is-reconnecting .conn-dot {
+  background-color: var(--warning);
+  animation: pulse-dot 1.2s infinite;
+}
+
+.conn-status-pill.is-disconnected {
+  color: var(--danger);
+}
+
+.conn-status-pill.is-disconnected .conn-dot {
+  background-color: var(--danger);
+}
+
+.btn-compact {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .turn-banner {
+    margin: 10px 24px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .audio-status-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .audio-status-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .level-meter-track {
+    width: 120px;
+  }
+}
+
+/* ==========================================================================
+   بخش مرحله نهایی: متن درشت، کیبورد موبایل، پیام سنجاق‌شده، بازگشت به جلسه و مودال تایید
+   ========================================================================== */
+
+/* حالت متن درشت برای کاربران مسن‌تر */
+html.large-text {
+  font-size: 19px;
+}
+
+/* پشتیبانی دقیق از visualViewport هنگام باز شدن کیبورد موبایل */
+.room-view {
+  height: var(--app-height, 100dvh);
+}
+
+.room-view.keyboard-open .audio-status-wrapper,
+.room-view.keyboard-open .room-footer,
+.room-view.keyboard-open .mobile-tabs {
+  display: none !important;
+}
+
+/* کارت بازگشت سریع به جلسه پس از رفرش تصادفی */
+.rejoin-box {
+  background-color: var(--primary-soft);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.rejoin-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.rejoin-box p {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.rejoin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* پیام سنجاق‌شده در بالای بخش چت */
+.pinned-message-bar {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  background-color: #fef9c3;
+  border-bottom: 2px solid #facc15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pinned-message-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pinned-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #854d0e;
+  margin-bottom: 2px;
+}
+
+.pinned-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* دکمه سنجاق روی پیام‌های میزبان */
+.msg-footer-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-pin {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: #ffffff;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.btn-pin:hover {
+  background-color: var(--primary-soft);
+}
+
+.btn-pin.is-pinned {
+  background-color: #fef08a;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+/* مودال تایید پایان جلسه / خروج */
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .confirm-actions {
+    flex-direction: row;
+  }
+
+  .confirm-actions .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* ==========================================================================
+   بخش سازگاری با Flutter WebView (?embedded=1) و دو بخش ورود/ساخت در صفحه اول
+   ========================================================================== */
+
+.entry-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.entry-section-box {
+  background-color: var(--bg-page);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+}
+
+.entry-section-box.is-guest {
+  background-color: #f0fdf4;
+  border-color: var(--success-border);
+}
+
+.entry-section-title {
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entry-section-box.is-guest .entry-section-title {
+  color: var(--success);
+}
+
+/* حالت تمام‌صفحه بدون حاشیه اضافی داخل WebView فلاتر (?embedded=1) */
+html.is-embedded,
+html.is-embedded body {
+  background-color: var(--bg-surface);
+}
+
+html.is-embedded .entry-view {
+  min-height: var(--app-height, 100dvh);
+  padding: 14px 12px;
+  justify-content: flex-start;
+  background-color: var(--bg-surface);
+}
+
+html.is-embedded .entry-card {
+  max-width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 4px 20px;
+}
+
+html.is-embedded .brand-header {
+  margin-bottom: 16px;
+}
+
+html.is-embedded .brand-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+}

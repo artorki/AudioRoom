@@ -4,7 +4,7 @@
  * درخواست‌های Google Apps Script، PeerJS و سایر APIهای زنده هرگز کش نمی‌شوند.
  */
 
-const CACHE_NAME = 'persian-audio-room-shell-v1';
+const CACHE_NAME = 'persian-audio-room-shell-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',

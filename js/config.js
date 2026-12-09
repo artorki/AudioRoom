@@ -9,7 +9,7 @@
  */
 window.APP_CONFIG = {
   // آدرس Web App منتشرشده در Google Apps Script (مثلاً: 'https://script.google.com/macros/s/.../exec')
-  GAS_WEB_APP_URL: '',
+  GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbym9Ko0Gg16QnkaabuAS-UMBhgXVXUxAXNoYTihKtrEp6pomx_4fwlKAmrRpB6jFESu/exec',
 
   // بازه زمانی دریافت وضعیت جدید اتاق و ارسال Heartbeat (بر حسب میلی‌ثانیه)
   POLL_INTERVAL_MS: 3000,

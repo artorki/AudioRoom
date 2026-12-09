@@ -9,7 +9,6 @@ const STATIC_ASSETS = [
   './',
   './index.html',
   './css/styles.css',
-  './js/config.js',
   './js/api.js',
   './js/audio.js',
   './js/app.js',
@@ -75,6 +74,10 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) {
     return;
   }
+
+  if (url.pathname.endsWith('/js/config.js')) {
+  return;
+}
 
   event.respondWith(
     fetch(req)
